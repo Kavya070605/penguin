@@ -1,0 +1,1069 @@
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color-1: #eef2f7;
+    --bg-color-2: #ffe5ec;
+    --bg-color-3: #d8e2dc;
+
+    --primary-pink: #ff85a1;
+    --light-pink: #ffb3c1;
+    --pale-pink: #ffe5ec;
+    --deep-pink: #ff4d6d;
+
+    --primary-blue: #a9c7f7;
+    --dark-blue: #2b2d42;
+    --light-blue: #e8f0fe;
+
+    --accent-gold: #ffd166;
+    --soft-shadow: 0 10px 30px rgba(255, 133, 161, 0.15);
+    --inset-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: 'Fredoka', 'Quicksand', sans-serif;
+    color: var(--dark-blue);
+    background: linear-gradient(135deg, #e8f0fe, #ffe5ec, #fcf4dd, #e8f0fe);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Canvas Particle Layer */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--pale-pink);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--light-pink);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-pink);
+}
+
+/* Music Control Widget */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--light-pink);
+    color: var(--dark-blue);
+    padding: 10px 16px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.music-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--soft-shadow);
+    border-color: var(--primary-pink);
+}
+
+.music-btn.playing {
+    background: var(--primary-pink);
+    color: #fff;
+    border-color: var(--deep-pink);
+}
+
+.music-icon {
+    font-size: 1.1rem;
+}
+
+/* Main Container Layout */
+.app-container {
+    width: 100%;
+    max-width: 620px;
+    z-index: 2;
+    position: relative;
+    margin-top: 20px;
+    margin-bottom: 50px;
+}
+
+/* Header design */
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo-text {
+    font-size: 2.2rem;
+    color: var(--dark-blue);
+    text-shadow: 2px 2px 0px #ffffff;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* Stage Area enclosing character */
+.main-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Penguin styles and waddling */
+.penguin-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 250px;
+    margin: 10px 0;
+}
+
+.penguin-container {
+    width: 200px;
+    height: 240px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+/* Continuous waddling animation representing Dr. Penguin */
+.penguin-container {
+    animation: idleWaddle 3s ease-in-out infinite;
+}
+
+@keyframes idleWaddle {
+
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    25% {
+        transform: rotate(-3deg) translateY(-2px);
+    }
+
+    50% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    75% {
+        transform: rotate(3deg) translateY(-2px);
+    }
+}
+
+/* Waddle walk-in class trigger (temporary zoom-in / side movement) */
+.waddling-in {
+    animation: waddleIn 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes waddleIn {
+    0% {
+        transform: translate(-150px, 20px) scale(0.3) rotate(-15deg);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    60% {
+        transform: translate(30px, -5px) scale(1.05) rotate(10deg);
+    }
+
+    100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+}
+
+/* SVG Animations for cute micro-gestures */
+.eye {
+    transform-origin: center;
+    animation: eyeBlink 4s infinite alternate;
+}
+
+@keyframes eyeBlink {
+
+    0%,
+    90% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(0.1);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+/* Scarf tail waving slightly */
+.scarf-moving {
+    transform-origin: top left;
+    animation: scarfWind 4s ease-in-out infinite alternate;
+}
+
+@keyframes scarfWind {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(8deg);
+    }
+}
+
+/* Doctor's tray bobbing */
+.tray-group {
+    transform-origin: center 160px;
+    animation: trayBob 3s ease-in-out infinite alternate;
+}
+
+@keyframes trayBob {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(2px) rotate(0.5deg);
+    }
+}
+
+/* Nose nose-boop effect */
+.booped {
+    animation: boopReaction 0.5s ease-out;
+}
+
+@keyframes boopReaction {
+    0% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(0.9) rotate(-8deg);
+    }
+
+    60% {
+        transform: scale(1.1) rotate(8deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Nose boop speech bubble helper */
+.click-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.85);
+    background: var(--dark-blue);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+}
+
+.penguin-container:hover .click-badge {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px) scale(1);
+}
+
+/* Cozy Prescription Clipboard Design */
+.clipboard-container {
+    background: #d4a373;
+    /* Wooden clipboard color */
+    padding: 12px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin-top: 10px;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+}
+
+.clipboard-container:hover {
+    transform: rotate(0deg) scale(1.01);
+}
+
+.clipboard-top {
+    width: 120px;
+    height: 25px;
+    background: #b5835a;
+    border-radius: 8px 8px 0 0;
+    margin: -25px auto 0 auto;
+    position: relative;
+    box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.clipboard-top::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 12px;
+    background: #8338ec;
+    border-radius: 4px;
+    opacity: 0.15;
+}
+
+.clipboard-paper {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px 25px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.02);
+    border: 1px solid #fae1dd;
+}
+
+.rx-symbol {
+    font-family: 'Georgia', serif;
+    font-size: 2.8rem;
+    color: var(--primary-pink);
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.prescription-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #3f4e4f;
+}
+
+.prescription-text .greeting {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--dark-blue);
+    margin-bottom: 12px;
+}
+
+.prescription-text .body-message {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.prescription-text .body-message strong {
+    color: var(--deep-pink);
+}
+
+.prescription-text .closing {
+    font-style: italic;
+    font-weight: 500;
+    color: #a78bfa;
+}
+
+.prescription-divider {
+    border: none;
+    border-top: 2px dashed #fcd5ce;
+    margin: 20px 0;
+}
+
+.prescription-dose {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #687076;
+    background: var(--light-blue);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.dose-tag {
+    font-weight: bold;
+    color: #2b2d42;
+    margin-right: 5px;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    background: #a9c7f7;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Healing Meter styles */
+.meter-section {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 20px 25px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--soft-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.meter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.meter-label {
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.meter-percentage {
+    background: var(--primary-pink);
+    color: #fff;
+    font-size: 0.95rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(255, 133, 161, 0.2);
+    transition: all 0.3s ease;
+}
+
+.meter-track {
+    width: 100%;
+    height: 22px;
+    background: #e9ecef;
+    border-radius: 50px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--inset-shadow);
+}
+
+.meter-fill {
+    height: 100%;
+    width: 20%;
+    /* Initial value */
+    background: linear-gradient(90deg, var(--light-pink), var(--primary-pink), var(--deep-pink));
+    border-radius: 50px;
+    transition: width 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    position: relative;
+}
+
+.meter-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Animate sliding highlight along the fill */
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.6) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    animation: shine 2.5s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.meter-tip {
+    font-size: 0.85rem;
+    color: #8d99ae;
+    text-align: center;
+}
+
+/* Control Panel Grid for Medicines */
+.controls-panel {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: var(--soft-shadow);
+}
+
+.section-title {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--dark-blue);
+}
+
+.medicine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 480px) {
+    .medicine-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.med-btn {
+    background: #ffffff;
+    border: 2px solid #f0f3f6;
+    border-radius: 18px;
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.med-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    border-color: var(--primary-pink);
+}
+
+.med-btn:active {
+    transform: translateY(-2px);
+}
+
+.med-icon {
+    font-size: 2.2rem;
+    margin-bottom: 2px;
+    transition: transform 0.3s ease;
+}
+
+.med-btn:hover .med-icon {
+    transform: scale(1.18) rotate(5deg);
+}
+
+.med-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--dark-blue);
+}
+
+.med-desc {
+    font-size: 0.75rem;
+    color: #8c98a5;
+    font-weight: 500;
+}
+
+/* Button-specific outline adjustments */
+.btn-kiss:hover {
+    background: #ffeef2;
+    border-color: var(--light-pink);
+}
+
+.btn-hug:hover {
+    background: #eff6ff;
+    border-color: var(--primary-blue);
+}
+
+.btn-cuddle:hover {
+    background: #fef3c7;
+    border-color: var(--accent-gold);
+}
+
+.btn-daal:hover {
+    background: #fcf4dd;
+    border-color: #ff9f43;
+}
+
+/* Secret Dose Button Wrapper */
+.secret-trigger-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.secret-trigger-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #8338ec, #ff006e);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 28px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(131, 56, 236, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.secret-trigger-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-20deg);
+    animation: shine 3s infinite;
+}
+
+.secret-trigger-btn:hover:not(.disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(255, 0, 110, 0.5);
+}
+
+.secret-trigger-btn:active:not(.disabled) {
+    transform: translateY(-1px);
+}
+
+.secret-trigger-btn.disabled {
+    background: linear-gradient(135deg, #d3d3d3, #b0b0b0);
+    color: #f0f0f0;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+.secret-unlock-tip {
+    font-size: 0.8rem;
+    color: #adb5bd;
+    font-weight: 500;
+}
+
+/* Modals and Fullscreen Overlays Styling */
+.modal-overlay,
+.screen-overlay-blanket {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(43, 45, 66, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 20px;
+}
+
+.modal-overlay.active,
+.screen-overlay-blanket.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Card base inside Modal */
+.modal-card {
+    background: #ffffff;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative;
+    text-align: center;
+    transform: scale(0.8) translateY(30px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+/* Sparkles on Modal */
+.sparkles-container {
+    position: absolute;
+    width: 100%;
+    height: 120px;
+    top: -40px;
+    left: 0;
+    pointer-events: none;
+}
+
+.mini-sparkle {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatSparkle 2s ease-in-out infinite alternate;
+}
+
+.mini-sparkle.one {
+    top: 20px;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.mini-sparkle.two {
+    top: 50px;
+    right: 15%;
+    animation-delay: 0.5s;
+    font-size: 1.5rem;
+}
+
+.mini-sparkle.three {
+    top: 80px;
+    left: 25%;
+    animation-delay: 1s;
+    font-size: 1.2rem;
+}
+
+.mini-sparkle.four {
+    top: 10px;
+    right: 28%;
+    animation-delay: 1.5s;
+}
+
+@keyframes floatSparkle {
+    0% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-15px) scale(1.2) rotate(15deg);
+        opacity: 1;
+    }
+}
+
+.daal-glowing-bowl {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.glowing-halo {
+    animation: bowlPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes bowlPulse {
+    0% {
+        transform: scale(0.98);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+/* Steam Heart Animations floating up */
+.steam-hearts path {
+    transform-origin: bottom center;
+    animation: riseSteam 4s infinite linear;
+}
+
+.steam-h1 {
+    animation-delay: 0s;
+}
+
+.steam-h2 {
+    animation-delay: 1.3s;
+}
+
+.steam-h3 {
+    animation-delay: 2.6s;
+}
+
+@keyframes riseSteam {
+    0% {
+        transform: translateY(15px) scale(0.5);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.7;
+    }
+
+    80% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-30px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.modal-title {
+    font-size: 1.45rem;
+    color: var(--dark-blue);
+    margin-bottom: 8px;
+}
+
+.modal-line-flavor {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #adb5bd;
+    margin-bottom: 18px;
+}
+
+.recovery-power-banner {
+    background: linear-gradient(90deg, #ff9f43, #ff1a75);
+    color: #fff;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    animation: zoomText 1.5s infinite alternate;
+}
+
+@keyframes zoomText {
+    0% {
+        transform: scale(0.96);
+    }
+
+    100% {
+        transform: scale(1.04);
+    }
+}
+
+.modal-message {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #4f5a66;
+    margin-bottom: 25px;
+}
+
+.modal-close-btn {
+    background: var(--dark-blue);
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.modal-close-btn:hover {
+    background: var(--primary-pink);
+    transform: translateY(-2px);
+    box-shadow: var(--soft-shadow);
+}
+
+/* Fullscreen Cozy Blanket Overlay specific styles */
+.screen-overlay-blanket {
+    background: rgba(255, 182, 193, 0.45);
+    /* Warm light pink translucent wrap */
+}
+
+.blanket-content {
+    text-align: center;
+    color: var(--dark-blue);
+    background: rgb(255, 255, 255);
+    padding: 30px 25px;
+    border-radius: 28px;
+    max-width: 360px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border: 3px solid var(--accent-gold);
+    transform: scale(0.7) translateY(40px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.screen-overlay-blanket.active .blanket-content {
+    transform: scale(1) translateY(0);
+}
+
+.blanket-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    animation: rockBlanket 2s ease-in-out infinite alternate;
+}
+
+@keyframes rockBlanket {
+    0% {
+        transform: rotate(-10deg);
+    }
+
+    100% {
+        transform: rotate(10deg);
+    }
+}
+
+.blanket-content h3 {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+}
+
+.blanket-content p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Secret Envelope Mode Letter specific styling */
+.secret-card {
+    border: 4px stroke var(--light-pink);
+    background: #fff8f8;
+    position: relative;
+    overflow: hidden;
+}
+
+.envelope-flap {
+    height: 25px;
+    background: linear-gradient(180deg, var(--light-pink) 0%, rgba(255, 255, 255, 0) 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.secret-heart-stamp {
+    font-size: 4rem;
+    color: var(--deep-pink);
+    margin-bottom: 10px;
+    animation: heartBeat 1s infinite alternate;
+    display: inline-block;
+}
+
+@keyframes heartBeat {
+    0% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
+}
+
+.secret-title {
+    font-size: 1.4rem;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+}
+
+.secret-text-content {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #3b3b3b;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.secret-sweet-sub {
+    font-size: 0.85rem;
+    color: #7d848a;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.secret-close-btn {
+    background: var(--deep-pink);
+}
+
+/* Interactive Floating Hearts/Lips generated in JS */
+.floating-heart {
+    position: absolute;
+    color: var(--primary-pink);
+    font-size: 1.5rem;
+    pointer-events: none;
+    animation: floatUp 3s forwards ease-out;
+    z-index: 100;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-200px) scale(1.5) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* Footers */
+.footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #8c98a5;
+    margin-top: 30px;
+    font-weight: 500;
+}
+
+@media (max-width: 580px) {
+    .music-btn {
+        top: 15px;
+        right: 15px;
+        padding: 8px;
+        width: 42px;
+        height: 42px;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .music-text {
+        display: none;
+    }
+}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. KawKaw's Love Clinic 🐧💖</title>
+    <!-- SEO Elements -->
+    <meta name="description" content="A cute interactive healing surprise for my favorite penguin. Get well soon!">
+    <!-- Google Fonts for cute rounded text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating particles background (snow & hearts) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Ambient Sound Control -->
+    <button id="music-toggle" class="music-btn" aria-label="Toggle Cozy Music">
+        <span class="music-icon">🎵</span>
+        <span class="music-text">Play Cozy Music</span>
+    </button>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo-text">Dr. KawKaw's Love Clinic 🩺🐧</h1>
+            <p class="subtitle">Special Healing Prescription For My Only Patient Sw</p>
+        </header>
+
+        <!-- Main Healing Stage -->
+        <main class="main-stage">
+
+            <!-- Interactive Waddling Penguin Container -->
+            <div class="penguin-wrapper">
+                <div class="penguin-container" id="penguin-character">
+
+                    <!-- Cute SVG Penguin -->
+                    <svg viewBox="0 0 200 240" class="penguin-svg" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+                                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-opacity="0.15" />
+                            </filter>
+                            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3A3D52" />
+                                <stop offset="100%" stop-color="#222436" />
+                            </linearGradient>
+                            <linearGradient id="tummyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="100%" stop-color="#F3F5FA" />
+                            </linearGradient>
+                            <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FFBA08" />
+                                <stop offset="100%" stop-color="#E85D04" />
+                            </linearGradient>
+                            <linearGradient id="trayGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#DDA15E" />
+                                <stop offset="100%" stop-color="#BC6C25" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Shadow underneath -->
+                        <ellipse cx="100" cy="225" rx="55" ry="12" fill="rgba(0,0,0,0.12)" />
+
+                        <!-- Left Foot -->
+                        <g class="left-foot animate-l-foot">
+                            <ellipse cx="75" cy="220" rx="16" ry="10" fill="#FFBA08" />
+                            <circle cx="68" cy="216" r="4" fill="#E85D04" opacity="0.3" />
+                        </g>
+
+                        <!-- Right Foot -->
+                        <g class="right-foot animate-r-foot">
+                            <ellipse cx="125" cy="220" rx="16" ry="10" fill="#FFBA08" />
+                            <circle cx="118" cy="216" r="4" fill="#E85D04" opacity="0.3" />
+                        </g>
+
+                        <!-- Main Body -->
+                        <ellipse cx="100" cy="140" rx="60" ry="75" fill="url(#bodyGrad)" filter="url(#shadow)" />
+
+                        <!-- White Tummy -->
+                        <path d="M 100 75 
+                     C 60 75, 50 145, 52 185 
+                     C 55 210, 145 210, 148 185 
+                     C 150 145, 140 75, 100 75 Z" fill="url(#tummyGrad)" />
+
+                        <!-- Inside face details: Blushing Cheeks -->
+                        <circle cx="70" cy="125" r="10" fill="#FF8EA7" opacity="0.75" />
+                        <circle cx="130" cy="125" r="10" fill="#FF8EA7" opacity="0.75" />
+
+                        <!-- Left Eye -->
+                        <g class="eye left-eye">
+                            <circle cx="73" cy="112" r="7" fill="#1E202C" />
+                            <!-- Highlight -->
+                            <circle cx="71" cy="110" r="2.5" fill="#FFFFFF" />
+                            <circle cx="75" cy="114" r="1" fill="#FFFFFF" />
+                        </g>
+
+                        <!-- Right Eye -->
+                        <g class="eye right-eye">
+                            <circle cx="127" cy="112" r="7" fill="#1E202C" />
+                            <!-- Highlight -->
+                            <circle cx="125" cy="110" r="2.5" fill="#FFFFFF" />
+                            <circle cx="129" cy="114" r="1" fill="#FFFFFF" />
+                        </g>
+
+                        <!-- Cute Beak -->
+                        <path d="M 90 120 Q 100 135 110 120 Q 100 115 90 120 Z" fill="url(#beakGrad)" />
+
+                        <!-- Cozy Doctor Scarf -->
+                        <!-- Back neck loop -->
+                        <path
+                            d="M 62 165 C 62 165, 82 178, 100 178 C 118 178, 138 165, 138 165 C 138 165, 130 185, 100 185 C 70 185, 62 165, 62 165 Z"
+                            fill="#E63946" />
+                        <!-- Hanging Scarf Tail -->
+                        <path d="M 112 176 C 112 176, 125 180, 127 205 C 122 208, 110 205, 110 195 Z" fill="#D62828"
+                            class="scarf-moving" />
+                        <!-- Scarf Stripes helper -->
+                        <path d="M 115 182 L 123 186 M 116 193 L 124 197" stroke="#FFFFFF" stroke-width="3"
+                            stroke-linecap="round" opacity="0.8" />
+
+                        <!-- Doctor Cap -->
+                        <g class="doctor-cap">
+                            <!-- Cap Band -->
+                            <path d="M 72 70 Q 100 60 128 70 L 122 52 Q 100 45 78 52 Z" fill="#F8F9FA" stroke="#E2E8F0"
+                                stroke-width="1.5" />
+                            <!-- Red Cross Base -->
+                            <circle cx="100" cy="58" r="8" fill="#E63946" />
+                            <!-- Red Cross Lines -->
+                            <rect x="98.5" y="53" width="3" height="10" fill="#FFFFFF" rx="0.5" />
+                            <rect x="95" y="56.5" width="10" height="3" fill="#FFFFFF" rx="0.5" />
+                        </g>
+
+                        <!-- Penguin Flippers holding the tray -->
+                        <!-- Left Arm -->
+                        <path d="M 43 140 Q 25 152 42 168 Q 50 162 48 145" fill="#2D3044" class="left-arm" />
+                        <!-- Right Arm -->
+                        <path d="M 157 140 Q 175 152 158 168 Q 150 162 152 145" fill="#2D3044" class="right-arm" />
+
+                        <!-- The Love Medicine Tray -->
+                        <g class="tray-group">
+                            <!-- Tray Body -->
+                            <rect x="25" y="157" width="150" height="10" fill="url(#trayGrad)" rx="3"
+                                filter="url(#shadow)" />
+                            <rect x="20" y="154" width="160" height="4" fill="#E6A15C" rx="2" />
+
+                            <!-- Tray Icons (Tiny Kisses, Hugs, Daal bowl representation) -->
+                            <!-- Kisses Pink Heart Jar -->
+                            <path
+                                d="M 45 142 C 45 137, 50 137, 51 142 C 52 137, 57 137, 57 142 C 57 147, 51 152, 51 152 C 51 152, 45 147, 45 142"
+                                fill="#FF4D6D" opacity="0.9" />
+                            <!-- Hugs Cushion (Soft Blue) -->
+                            <rect x="80" y="144" width="14" height="10" fill="#ADD8E6" rx="2" opacity="0.9" />
+                            <path d="M 87 146 Q 87 152 87 146" stroke="#4A90E2" stroke-width="1.5"
+                                stroke-linecap="round" />
+                            <!-- Rice Bowl (Orange/White) -->
+                            <ellipse cx="140" cy="150" rx="9" ry="5" fill="#F8F9FA" />
+                            <path d="M 131 150 C 131 155, 149 155, 149 150 Z" fill="#E67E22" />
+                        </g>
+                    </svg>
+
+                    <!-- Interactive Click-me Badge -->
+                    <div class="click-badge">Click my nose! Nose-boop! 👆</div>
+                </div>
+            </div>
+
+            <!-- Cozy Prescription Clipboard -->
+            <section class="clipboard-container">
+                <div class="clipboard-top"></div>
+                <div class="clipboard-paper">
+                    <div class="rx-symbol">Rₓ</div>
+
+                    <div class="prescription-text">
+                        <p class="greeting">Hi Sw Baby,</p>
+                        <p class="body-message">
+                            Since I can't be there with you right now, I'm sending you my <strong>love medicine</strong>
+                            - extra kisses, the warmest hugs, cuddles, and all my healing love. And most importantly, a
+                            special bowl of <strong>daal bhat and chutney</strong> made with love, because Ik it always
+                            makes everything better n brings beautiful smile on your face.
+                        </p>
+                        <p class="closing">
+                            Eat well, rest properly, vicks lagadje nakh pr n forehead pr and get well soon, my penguin.
+                            I'm wrapping you in love till I can hold you for real... 💖
+                        </p>
+                    </div>
+
+                    <hr class="prescription-divider">
+
+                    <div class="prescription-dose">
+                        <span class="dose-tag">DOSAGE:</span> "Prescription for my baby: 50 kisses, 10 long hugs, 5
+                        cuddle session, special spa n body massage pending, and unlimited daal rice chutney for speedy
+                        recovery." 💊
+                    </div>
+                </div>
+            </section>
+
+            <!-- Healing Meter Progress Section -->
+            <section class="meter-section">
+                <div class="meter-header">
+                    <span class="meter-label">🐧 Boyfriend's Healing Meter</span>
+                    <span class="meter-percentage" id="meter-percent">20%</span>
+                </div>
+                <div class="meter-track">
+                    <div class="meter-fill" id="meter-fill"></div>
+                    <div class="meter-glow"></div>
+                </div>
+                <p class="meter-tip">Interact with the medicine tray below to fill up the meter! ✨</p>
+            </section>
+
+            <!-- Love Medicine Controls -->
+            <section class="controls-panel">
+                <h2 class="section-title">Administer Love Medicine 🩺🧪</h2>
+
+                <div class="medicine-grid">
+
+                    <!-- Kisses -->
+                    <button class="med-btn btn-kiss" id="btn-kiss" data-type="kiss">
+                        <span class="med-icon">💋</span>
+                        <span class="med-name">Extra Kisses</span>
+                        <span class="med-desc">Healing kisses popup</span>
+                    </button>
+
+                    <!-- Hugs -->
+                    <button class="med-btn btn-hug" id="btn-hug" data-type="hug">
+                        <span class="med-icon">🤗</span>
+                        <span class="med-name">Warmest Hugs</span>
+                        <span class="med-desc">Cozy hug wrap</span>
+                    </button>
+
+                    <!-- Cuddles -->
+                    <button class="med-btn btn-cuddle" id="btn-cuddle" data-type="cuddle">
+                        <span class="med-icon">🧸</span>
+                        <span class="med-name">Warm Cuddles</span>
+                        <span class="med-desc">Activate snuggle shield</span>
+                    </button>
+
+                    <!-- Daal Rice & Chutney -->
+                    <button class="med-btn btn-daal" id="btn-daal" data-type="daal">
+                        <span class="med-icon">🍛</span>
+                        <span class="med-name">Daal Rice & Chutney</span>
+                        <span class="med-desc">Ultimate Recovery Item!</span>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- Secret Reveal Button -->
+            <div class="secret-trigger-wrapper">
+                <button id="btn-secret-trigger" class="secret-trigger-btn disabled" disabled>
+                    Tap here for one more secret dose of love 🔑❤️
+                </button>
+                <p class="secret-unlock-tip">Fill the Healing Meter to 100% to unlock your secret dose!</p>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with all the love in the universe &emsp;•&emsp; Hug your screen to confirm receipt 🥰</p>
+        </footer>
+    </div>
+
+    <!-- POPUPS AND SCREEN EFFECTS -->
+
+    <!-- Fullscreen Cozy Cuddle Shield overlay -->
+    <div class="screen-overlay-blanket" id="cuddle-blanket">
+        <div class="blanket-content">
+            <div class="blanket-icon">🧸❄️☕</div>
+            <h3>Snuggle Shield Activated!</h3>
+            <p>Wrapping you in a cozy, invisible hug. You are safe, warm, and protected from all the sickness.
+                Feel the warmth!</p>
+        </div>
+    </div>
+
+    <!-- Daal Rice Surprise Modal Popup -->
+    <div class="modal-overlay" id="daal-modal">
+        <div class="modal-card">
+            <div class="sparkles-container">
+                <!-- Floating CSS sparkles -->
+                <span class="mini-sparkle one">✨</span>
+                <span class="mini-sparkle two">⭐</span>
+                <span class="mini-sparkle three">✨</span>
+                <span class="mini-sparkle four">🌟</span>
+            </div>
+
+            <div class="daal-glowing-bowl">
+                <!-- Golden Glowing SVG Daal Rice bowl -->
+                <svg viewBox="0 0 160 160" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bowlGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFF2D4" stop-opacity="1" />
+                            <stop offset="70%" stop-color="#FFD166" stop-opacity="0.4" />
+                            <stop offset="100%" stop-color="#FFD166" stop-opacity="0" />
+                        </radialGradient>
+                        <linearGradient id="riceBowlGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FF6B6B" />
+                            <stop offset="100%" stop-color="#EE5253" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Glow background -->
+                    <circle cx="80" cy="80" r="60" fill="url(#bowlGlow)" class="glowing-halo" />
+
+                    <!-- Steam Hearts rising -->
+                    <g class="steam-hearts">
+                        <path
+                            d="M 65 35 C 65 30, 70 30, 71 35 C 72 30, 77 30, 77 35 C 77 40, 71 45, 71 45 C 71 45, 65 40, 65 35"
+                            fill="#FF8EA7" opacity="0.8" class="steam-h1" />
+                        <path
+                            d="M 85 30 C 85 25, 90 25, 91 30 C 92 25, 97 25, 97 30 C 97 35, 91 40, 91 40 C 91 40, 85 35, 85 30"
+                            fill="#FF8EA7" opacity="0.6" class="steam-h2" />
+                        <path
+                            d="M 75 20 C 75 16, 79 16, 80 20 C 81 16, 85 16, 85 20 C 85 24, 80 28, 80 28 C 80 28, 75 24, 75 20"
+                            fill="#FF8EA7" opacity="0.7" class="steam-h3" />
+                    </g>
+
+                    <!-- Rice Bowl Outer -->
+                    <path d="M 30 90 C 30 130, 130 130, 130 90 Z" fill="url(#riceBowlGrad)" stroke="#FFFFFF"
+                        stroke-width="3" />
+                    <!-- Bowl Stand base -->
+                    <path d="M 60 120 L 100 120 L 95 128 L 65 128 Z" fill="#EE5253" />
+                    <!-- Heart Design on Bowl -->
+                    <path
+                        d="M 80 100 C 80 96, 85 96, 87 100 C 89 96, 94 96, 94 100 C 94 105, 80 112, 80 112 C 80 112, 66 105, 66 100 C 66 96, 71 96, 73 100"
+                        fill="#FFFFFF" transform="scale(0.8) translate(20, 24)" />
+
+                    <!-- Heaping hot white plate of Basmati Rice inside -->
+                    <ellipse cx="80" cy="90" rx="46" ry="12" fill="#F8F9FA" />
+
+                    <!-- Yellow Daal topping -->
+                    <path d="M 45 89 C 55 93, 75 93, 90 89 C 85 86, 55 86, 45 89 Z" fill="#FFD166" />
+                    <ellipse cx="68" cy="88" rx="18" ry="4" fill="#FFC048" />
+
+                    <!-- Spicy Red Chutney dollop -->
+                    <circle cx="95" cy="90" r="7" fill="#C0392B" />
+                    <circle cx="93" cy="88" r="5" fill="#E74C3C" />
+                    <circle cx="96" cy="89" r="1.5" fill="#FF7675" />
+
+                    <!-- Tiny coriander leaf garnish -->
+                    <path d="M 62 84 Q 58 82 60 78 Q 63 80 62 84" fill="#2ECC71" stroke="#27AE60" stroke-width="0.5" />
+                    <path d="M 65 84 Q 68 82 67 78 Q 64 80 65 84" fill="#2ECC71" stroke="#27AE60" stroke-width="0.5" />
+                </svg>
+            </div>
+
+            <h3 class="modal-title">🍲 Daal Rice & Chutney 🍲</h3>
+            <p class="modal-line-flavor"> Ik you already crave for this!!</p>
+
+            <div class="recovery-power-banner">
+                <span>⚡ ULTIMATE RECOVERY POWER UNLOCKED ⚡</span>
+            </div>
+
+            <p class="modal-message">
+                Soon we'll meet and I'll make you your favorite daal bhaat and chutney and I'll give you all the massage
+                n love babyy...
+
+                <button id="btn-close-daal" class="modal-close-btn">Mmm, I feel better already! 🍛❤️</button>
+        </div>
+    </div>
+
+    <!-- The Secret Love letter Modal -->
+    <div class="modal-overlay" id="secret-modal">
+        <div class="modal-card secret-card">
+            <div class="envelope-flap"></div>
+
+            <div class="secret-heart-stamp">💖</div>
+
+            <h3 class="secret-title">A Soft Whisper For You... 💌</h3>
+
+            <div class="secret-text-content">
+                <p>
+                    "You are loved, missed, and already on your way to feeling better."
+                </p>
+                <p class="secret-sweet-sub">
+                    I love watching you more when you smile n your little eyes close, it's the cutest thing ever.
+                    Rn you r sick so i cant see that pretty smile but im sure soon you will be fine and I'll get to see
+                    that smile again. And on saturday, I'll give you all that love for real.
+                </p>
+            </div>
+
+            <button id="btn-close-secret" class="modal-close-btn secret-close-btn">Close with a kiss 💋</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
